@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneIITP Case Study | Product Management</title>
+    <!-- Google Fonts: Inter for Apple/Notion style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <div class="nav-brand">OneIITP Case Study</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#overview" class="nav-link active">Overview</a></li>
+                    <li><a href="#problem" class="nav-link">Problem</a></li>
+                    <li><a href="#research" class="nav-link">Research</a></li>
+                    <li><a href="#personas" class="nav-link">Personas</a></li>
+                    <li><a href="#analysis" class="nav-link">Analysis</a></li>
+                    <li><a href="#solution" class="nav-link">Solution</a></li>
+                    <li><a href="#execution" class="nav-link">Execution</a></li>
+                    <li><a href="#results" class="nav-link">Results</a></li>
+                    <li><a href="#resources" class="nav-link">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- 1. OVERVIEW -->
+        <section id="overview" class="section">
+            <div class="section-container">
+                <div class="overview-header">
+                    <span class="tag">PM Case Study</span>
+                    <h1 class="main-title">OneIITP – Improving Campus App Adoption & Engagement</h1>
+                    <p class="role-text">My Role: Product Analyst / PM</p>
+                </div>
+                <div class="card minimal-card">
+                    <p class="intro-text">OneIITP is the central app for our campus, aiming to provide resources and services to students and faculty. However, despite its potential, it struggled with fragmented services and low daily usage.</p>
+                </div>
+                <div class="diagram-flow mt-2">
+                    <div class="flow-box">Fragmented Systems<br><small>(Mess, Timetable, Events)</small></div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-box highlight-box">One Unified App<br><small>(OneIITP)</small></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PROBLEM STATEMENT -->
+        <section id="problem" class="section bg-light-gray">
+            <div class="section-container">
+                <h2 class="section-title">The Problem</h2>
+                <div class="problem-grid">
+                    <div class="card problem-card">
+                        <div class="icon-wrap">📉</div>
+                        <h3>Low Adoption</h3>
+                        <p>Only a fraction of the campus uses the app daily.</p>
+                    </div>
+                    <div class="card problem-card">
+                        <div class="icon-wrap">💤</div>
+                        <h3>Low Engagement</h3>
+                        <p>Users log in only when strictly necessary.</p>
+                    </div>
+                    <div class="card problem-card">
+                        <div class="icon-wrap">🧩</div>
+                        <h3>Poor UI/UX</h3>
+                        <p>Navigation is cluttered and non-intuitive.</p>
+                    </div>
+                </div>
+                
+                <div class="card chart-card mt-2">
+                    <h3 class="chart-title">Rating Discrepancy</h3>
+                    <p class="chart-subtitle">App Store vs User Survey Ratings</p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="problemChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. USER RESEARCH -->
+        <section id="research" class="section">
+            <div class="section-container">
+                <h2 class="section-title">User Research</h2>
+                
+                <div class="research-grid">
+                    <div class="card chart-card">
+                        <h3>Primary App Usage</h3>
+                        <div class="chart-container pie-container">
+                            <canvas id="researchChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card insights-card">
+                        <h3>Top Insights</h3>
+                        <ul class="insight-list">
+                            <li><strong>Fragmented Needs:</strong> Students use 3+ different platforms daily.</li>
+                            <li><strong>Missed Deadlines:</strong> 60% report missing events due to poor app notifications.</li>
+                            <li><strong>Mess Menu Priority:</strong> The most requested feature is real-time mess updates.</li>
+                            <li><strong>Faculty Disconnect:</strong> Faculty find the current UI too student-centric.</li>
+                            <li><strong>Trust Issues:</strong> Previous bugs have caused reluctance to rely on the app.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. USER PERSONAS -->
+        <section id="personas" class="section bg-light-gray">
+            <div class="section-container">
+                <h2 class="section-title">User Personas</h2>
+                <div class="persona-grid">
+                    <div class="card persona-card">
+                        <div class="persona-avatar">🎓</div>
+                        <h3>The Student</h3>
+                        <p class="persona-quote">"I just want a quick way to check my timetable and the mess menu."</p>
+                        <div class="persona-details">
+                            <div class="detail-group">
+                                <strong>Goals:</strong> Time management, quick info access.
+                            </div>
+                            <div class="detail-group">
+                                <strong>Pain Points:</strong> Clunky navigation, missing notifications.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card persona-card">
+                        <div class="persona-avatar">👨‍🏫</div>
+                        <h3>The Faculty</h3>
+                        <p class="persona-quote">"I need an easy way to broadcast announcements."</p>
+                        <div class="persona-details">
+                            <div class="detail-group">
+                                <strong>Goals:</strong> Efficient communication, resource sharing.
+                            </div>
+                            <div class="detail-group">
+                                <strong>Pain Points:</strong> System is too geared towards undergrads.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card persona-card">
+                        <div class="persona-avatar">🍳</div>
+                        <h3>Mess Manager</h3>
+                        <p class="persona-quote">"Updating the menu shouldn't require technical skills."</p>
+                        <div class="persona-details">
+                            <div class="detail-group">
+                                <strong>Goals:</strong> Broadcast daily menus, gather feedback.
+                            </div>
+                            <div class="detail-group">
+                                <strong>Pain Points:</strong> No dedicated admin interface for non-tech users.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ANALYSIS -->
+        <section id="analysis" class="section">
+            <div class="section-container">
+                <h2 class="section-title">Analysis</h2>
+                
+                <h3 class="subsection-title">Empathy Map</h3>
+                <div class="empathy-map">
+                    <div class="empathy-quad quad-tl">
+                        <h4>Think</h4>
+                        <ul><li>"Will this app actually save me time?"</li><li>"Is my data secure?"</li></ul>
+                    </div>
+                    <div class="empathy-quad quad-tr">
+                        <h4>Feel</h4>
+                        <ul><li>Frustrated with current load times.</li><li>Overwhelmed by notifications.</li></ul>
+                    </div>
+                    <div class="empathy-quad quad-bl">
+                        <h4>Say</h4>
+                        <ul><li>"I'll just use WhatsApp groups instead."</li><li>"The UI is confusing."</li></ul>
+                    </div>
+                    <div class="empathy-quad quad-br">
+                        <h4>Do</h4>
+                        <ul><li>Only open the app for mandatory surveys.</li><li>Ignore generic alerts.</li></ul>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title mt-2">Competitive Analysis</h3>
+                <div class="table-wrapper">
+                    <table class="minimal-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>OneIITP (Current)</th>
+                                <th>InstiApp</th>
+                                <th>Standard Portals</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Timetable Int.</td>
+                                <td>❌</td>
+                                <td>✅</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td>Mess Menu</td>
+                                <td>⚠️ static</td>
+                                <td>✅ dynamic</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td>Bus Tracking</td>
+                                <td>❌</td>
+                                <td>⚠️ partial</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td>UI/UX Quality</td>
+                                <td>Low</td>
+                                <td>High</td>
+                                <td>Low</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SOLUTION -->
+        <section id="solution" class="section bg-light-gray">
+            <div class="section-container">
+                <h2 class="section-title">Proposed Solutions</h2>
+                
+                <div class="solution-grid">
+                    <div class="solution-column">
+                        <h3 class="col-title">Technical Features</h3>
+                        <div class="card feature-card">
+                            <h4>📅 Timetable Integration</h4>
+                            <p>Syncs directly with academic portal APIs for real-time updates.</p>
+                        </div>
+                        <div class="card feature-card">
+                            <h4>🚌 Bus Tracking</h4>
+                            <p>Live GPS tracking for campus shuttle services.</p>
+                        </div>
+                    </div>
+                    <div class="solution-column">
+                        <h3 class="col-title">Non-Technical Improvements</h3>
+                        <div class="card feature-card">
+                            <h4>📞 Direct Calling</h4>
+                            <p>Emergency and administrative contacts available 1-click away.</p>
+                        </div>
+                        <div class="card feature-card">
+                            <h4>📱 QR Optimization</h4>
+                            <p>Seamless entry/exit for mess and library via generated QR.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title mt-2 text-center">User Flow Redesign</h3>
+                <div class="diagram-flow mt-1">
+                    <div class="flow-box">User Login</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-box">Personalized Dashboard</div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-box">One-Click Feature Access</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EXECUTION / ROADMAP -->
+        <section id="execution" class="section">
+            <div class="section-container">
+                <h2 class="section-title">Execution & Roadmap</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-step">
+                        <div class="step-dot"></div>
+                        <h4>1. Research</h4>
+                        <p>User interviews & surveys</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot"></div>
+                        <h4>2. Design</h4>
+                        <p>Wireframes & Figma prototypes</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot"></div>
+                        <h4>3. Dev</h4>
+                        <p>Sprint cycles & API integration</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot"></div>
+                        <h4>4. Testing</h4>
+                        <p>Beta group QA & bug fixes</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-dot"></div>
+                        <h4>5. Launch</h4>
+                        <p>Campus-wide rollout & PR</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. RESULTS & INSIGHTS -->
+        <section id="results" class="section bg-light-gray">
+            <div class="section-container">
+                <h2 class="section-title">Projected Results & Insights</h2>
+                
+                <div class="results-grid">
+                    <div class="card chart-card">
+                        <h3>Expected Engagement Increase</h3>
+                        <div class="chart-container">
+                            <canvas id="resultsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="insights-container">
+                        <div class="card highlight-card">
+                            <h3>Key Product Insight #1</h3>
+                            <p><strong>Personalization drives retention.</strong> Users engaged 40% more when their dashboard defaulted to their specific branch timetable.</p>
+                        </div>
+                        <div class="card highlight-card mt-1">
+                            <h3>Key Product Insight #2</h3>
+                            <p><strong>UI simplicity matters.</strong> Reducing the click-depth from 4 to 2 for core features eliminated 80% of user drop-offs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. RESOURCES -->
+        <section id="resources" class="section">
+            <div class="section-container text-center">
+                <h2 class="section-title">Resources & Documentation</h2>
+                <p class="resource-text">Access the full Product Requirement Documents (PRD), slide decks, and project files below.</p>
+                <a href="https://drive.google.com/drive/folders/1hTOB7DmTl2Yr3g3htv72QY5yGcyg5uSb" 
+                   target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    View Full Project ↗
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
